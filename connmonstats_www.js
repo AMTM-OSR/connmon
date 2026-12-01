@@ -1531,6 +1531,24 @@ function getCustomActionList()
 	});
 }
 
+function submitScriptActions(includeCustomSettings)
+{
+	var form = document.formScriptActions;
+	var custom = form.elements.namedItem('amng_custom');
+
+	// Only include custom settings in explicit configuration saves.
+	custom.disabled = !includeCustomSettings;
+	try
+	{
+		form.submit();
+	}
+	finally
+	{
+		custom.disabled = true;
+		custom.value = '';
+	}
+}
+
 function getEmailpwFile()
 {
 	$.ajax({
@@ -1539,14 +1557,14 @@ function getEmailpwFile()
 		cache: false,
 		error: function (xhr) {
 			document.formScriptActions.action_script.value = 'start_addon_settings;start_connmoncustomactionlist;start_connmonemailpassword';
-			document.formScriptActions.submit();
+			submitScriptActions();
 			setTimeout(getCustomActionList, 10000);
 			setTimeout(getEmailpwFile, 10000);
 		},
 		success: function (data) {
 			document.form.email_password.value = data;
 			document.formScriptActions.action_script.value = 'start_addon_settings;start_connmondeleteemailpassword';
-			document.formScriptActions.submit();
+			submitScriptActions();
 		}
 	});
 }
@@ -1864,7 +1882,7 @@ function initial()
 	loadCustomSettings();
 	show_menu();
 	document.formScriptActions.action_script.value = 'start_addon_settings;start_connmoncustomactionlist;start_connmonemailpassword';
-	document.formScriptActions.submit();
+	submitScriptActions();
 	setTimeout(getCustomActionList, 10000);
 	setTimeout(getEmailpwFile, 10000);
 	getConfigFile();
@@ -1959,7 +1977,7 @@ function statusUpdate()
 function checkUpdate()
 {
 	document.formScriptActions.action_script.value = 'start_addon_settings;start_connmoncheckupdate';
-	document.formScriptActions.submit();
+	submitScriptActions();
 	showhide('btnChkUpdate', false);
 	document.getElementById('imgChkUpdate').style.display = '';
 	iziToast.info({ message: 'Checking for updates...', timeout: false });
@@ -2064,7 +2082,7 @@ function saveConfig(section)
 				}
 				document.getElementById('amng_custom').value = JSON.stringify($('#' + section).find('input,select,textarea').serializeObject());
 				document.formScriptActions.action_script.value = 'start_addon_settings;start_connmonconfig';
-				document.formScriptActions.submit();
+				submitScriptActions(true);
 				disabledfields.prop('disabled', true);
 				showhide('btnSave' + section, false);
 				showhide('imgSave' + section, true);
@@ -2079,7 +2097,7 @@ function saveConfig(section)
 			disabledfields.prop('disabled', false);
 			document.getElementById('amng_custom').value = JSON.stringify($('#table_connmonemailconfig').find('input,select,textarea').serializeObject());
 			document.formScriptActions.action_script.value = 'start_addon_settings;start_connmonconfig';
-			document.formScriptActions.submit();
+			submitScriptActions(true);
 			disabledfields.prop('disabled', true);
 			showhide('btnSave' + section, false);
 			showhide('imgSave' + section, true);
@@ -2091,7 +2109,7 @@ function saveConfig(section)
 			disabledfields.prop('disabled', false);
 			document.getElementById('amng_custom').value = JSON.stringify($('#table_emailconfig').find('input,select,textarea').serializeObjectEmail());
 			document.formScriptActions.action_script.value = 'start_addon_settings;start_connmonemailconfig';
-			document.formScriptActions.submit();
+			submitScriptActions(true);
 			disabledfields.prop('disabled', true);
 			showhide('btnSave' + section, false);
 			showhide('imgSave' + section, true);
@@ -2104,7 +2122,7 @@ function saveConfig(section)
 			var updateSettings = JSON.stringify($('#' + section).find('input,select,textarea').serializeObject());
 			document.getElementById('amng_custom').value = updateSettings;
 			document.formScriptActions.action_script.value = 'start_addon_settings;start_connmonconfig';
-			document.formScriptActions.submit();
+			submitScriptActions(true);
 			disabledfields.prop('disabled', true);
 			showhide('btnSave' + section, false);
 			showhide('imgSave' + section, true);
@@ -2170,7 +2188,7 @@ function testNotification(testname)
 	{
 		showhide('btn' + testname, false);
 		document.formScriptActions.action_script.value = 'start_addon_settings;start_connmon' + testname;
-		document.formScriptActions.submit();
+		submitScriptActions();
 		showhide('img' + testname, true);
 		setTimeout(testStatus, 1000, testname);
 		iziToast.info({ message: 'Running test...', timeout: false });
@@ -2290,7 +2308,7 @@ function runPingTest()
 	$('#conntest_output').html('');
 	document.getElementById('conntest_output').parentElement.parentElement.style.display = 'none';
 	document.formScriptActions.action_script.value = 'start_addon_settings;start_connmon';
-	document.formScriptActions.submit();
+	submitScriptActions();
 	showhide('imgConnTest', true);
 	showhide('conntest_text', false);
 	setTimeout(startConnTestInterval, 5000);

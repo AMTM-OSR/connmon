@@ -1,8 +1,9 @@
 # Changelog
 
 ## v3.0.13
-Updated on 2026-Apr-15
+Updated on 2026-Dec-1
 *   IMPROVED: Modified code to ensure that the F/W built-in hook scripts used by the add-on have executable permissions.
+*   FIXED: Fix persistent WebUI loading overlay on 3006 firmware.
 
 ## v3.0.12
 Updated on 2026-Apr-11
