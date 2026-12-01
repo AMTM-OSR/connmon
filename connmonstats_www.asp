@@ -61,6 +61,7 @@ function GetCookie(e,t){if(null!==cookie.get("conn_"+e)){if("string"===t)return 
 <div id="Loading" class="popup_bg"></div>
 <iframe name="hidden_frame" id="hidden_frame" src="about:blank" width="0" height="0" frameborder="0"></iframe>
 <form method="post" name="formScriptActions" action="/start_apply.htm" target="hidden_frame">
+<input type="hidden" name="flag" value="background">
 <input type="hidden" name="productid" value="<% nvram_get(" productid"); %>">
 <input type="hidden" name="current_page" value="">
 <input type="hidden" name="next_page" value="">
